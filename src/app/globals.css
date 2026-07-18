@@ -24,4 +24,54 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+
+  /*
+   * Matches the page container (mx-auto max-w-[1420px] px-6 sm:px-8): the
+   * same left/right gutter the rest of the page uses. Any full-bleed
+   * horizontally scrolling row should use this so its first/last card lines
+   * up with the section headings above it, instead of a fixed padding.
+   * Written as plain CSS (not a Tailwind arbitrary value) because combining
+   * an arbitrary variant with a nested calc() arbitrary value silently
+   * failed to generate any rule at all.
+   */
+  .hz-scroll-inset {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .hz-scroll-inset {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1420px) {
+    .hz-scroll-inset {
+      padding-left: calc((100vw - 1420px) / 2 + 2rem);
+      padding-right: calc((100vw - 1420px) / 2 + 2rem);
+    }
+  }
+
+  /* Same as .hz-scroll-inset, but with an extra 300px lead-in on the left for a
+     staggered first row (e.g. Heuristic Evaluation), so its first card starts
+     further right than the row below at rest. */
+  .hz-scroll-inset-lead {
+    padding-left: calc(1.5rem + 300px);
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .hz-scroll-inset-lead {
+      padding-left: calc(2rem + 300px);
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1420px) {
+    .hz-scroll-inset-lead {
+      padding-left: calc((100vw - 1420px) / 2 + 2rem + 300px);
+      padding-right: calc((100vw - 1420px) / 2 + 2rem);
+    }
+  }
 }
