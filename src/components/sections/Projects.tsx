@@ -3,24 +3,24 @@ import Image from "next/image";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { helveticaNeue } from "@/lib/fonts";
+import { brandGradient } from "@/lib/gradients";
+import { sectionPadding } from "@/lib/layout";
 
 export function Projects() {
   return (
-    <section id="projects" className="bg-black py-16 md:py-32">
-      <div className="mx-auto flex w-full max-w-[1420px] flex-col gap-16 px-6 sm:gap-20 sm:px-8">
+    <section id="projects" className={`bg-black ${sectionPadding}`}>
+      <div className="mx-auto flex w-full max-w-[1420px] flex-col gap-12 px-4 sm:gap-16 sm:px-6 lg:gap-20 lg:px-8">
         <FadeIn>
           <h2
-            className="text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
+            className="break-words text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
             style={helveticaNeue}
           >
             My{" "}
-            <span className="bg-gradient-to-r from-[#56b4d3] from-[1.359%] via-[#defc97] via-[46.177%] to-[#348f50] to-[92.427%] bg-clip-text text-transparent">
-              Projects.
-            </span>
+            <span className={brandGradient}>Projects.</span>
           </h2>
         </FadeIn>
 
-        <div className="flex flex-col gap-20">
+        <div className="flex flex-col gap-4 sm:gap-12 lg:gap-20">
           <FadeIn>
             <ProjectCard
               href="/projects/royal-enfield"

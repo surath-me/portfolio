@@ -5,19 +5,15 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { HorizontalCardNav, HorizontalCardRowsNav } from "@/components/ui/HorizontalCardNav";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { helveticaNeue } from "@/lib/fonts";
-import { gap, gapBottom, sectionGap } from "@/lib/layout";
+import { brandGradient, caseStudyGradient as gradientHeading } from "@/lib/gradients";
+import { caseStudyRevealDelay, container, gap, gapBottom, sectionGap, sectionPadding } from "@/lib/layout";
 
 export const metadata: Metadata = {
   title: "TVS Racing — Surath Chandra",
   description: "Case study: designing the web experience for TVS Racing.",
 };
 
-const REVEAL_DELAY = 300;
-
-const gradientHeading =
-  "bg-gradient-to-r from-[#8bddfe] to-[#edc1b8] bg-clip-text text-transparent";
-
-const container = "mx-auto w-full max-w-[1420px] px-6 sm:px-8";
+const REVEAL_DELAY = caseStudyRevealDelay;
 
 const processSteps = [
   "Discovery Workshop & Research",
@@ -66,7 +62,7 @@ function MetaItem({ label, children }: { label: string; children: React.ReactNod
 
 export default function TvsRacingPage() {
   return (
-    <main className="bg-black py-32">
+    <main className={`bg-black ${sectionPadding}`}>
       <div className={container}>
         <FadeIn>
           <Image
@@ -137,7 +133,7 @@ export default function TvsRacingPage() {
       <div className={`${container} ${sectionGap} ${gapBottom} flex flex-col gap-8`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             Problem Definition
@@ -175,7 +171,7 @@ export default function TvsRacingPage() {
       <div className={`${container} ${sectionGap} flex flex-col gap-12 md:flex-row md:justify-between`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             The Process
@@ -197,7 +193,7 @@ export default function TvsRacingPage() {
       <div className={`${container} ${sectionGap}`}>
         <FadeIn>
           <h2
-            className={`text-center text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-center text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             User Personas
@@ -224,7 +220,7 @@ export default function TvsRacingPage() {
       <div className={`${container} ${sectionGap} flex flex-col gap-8`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             Competitive Analysis
@@ -257,7 +253,7 @@ export default function TvsRacingPage() {
       <div className={`${container} ${sectionGap} flex flex-col gap-8`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             Heuristic Evaluation
@@ -308,9 +304,15 @@ export default function TvsRacingPage() {
       </div>
 
       <div className={`${container} ${sectionGap} flex flex-col items-center gap-8 text-center`}>
-        <FadeIn>
+        {/* w-full is essential here, not cosmetic: inside a flex-col items-center
+            container, children default to shrink-wrap their own content width
+            instead of taking the row's available width — which means text
+            wrapping (and even break-words) has no width to wrap against, so a
+            long heading like this can render as one unbroken line wider than
+            the viewport and leak into page-wide horizontal scroll. */}
+        <FadeIn className="w-full">
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             Information Architecture
@@ -353,7 +355,7 @@ export default function TvsRacingPage() {
       <div className={`${container} ${sectionGap}`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             The experience
@@ -468,13 +470,11 @@ export default function TvsRacingPage() {
       <div className={`${container} ${sectionGap}`}>
         <FadeIn>
           <h2
-            className="text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
+            className="break-words text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
             style={helveticaNeue}
           >
             Other{" "}
-            <span className="bg-gradient-to-r from-[#56b4d3] from-[1.359%] to-[#348f50] to-[92.427%] bg-clip-text text-transparent">
-              Projects.
-            </span>
+            <span className={brandGradient}>Projects.</span>
           </h2>
         </FadeIn>
       </div>

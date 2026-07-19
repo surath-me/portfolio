@@ -1,12 +1,8 @@
 import { FadeIn } from "@/components/ui/FadeIn";
 import { HorizontalCardNav } from "@/components/ui/HorizontalCardNav";
 import { helveticaNeue } from "@/lib/fonts";
-import { gap } from "@/lib/layout";
-
-const container = "mx-auto w-full max-w-[1420px] px-6 sm:px-8";
-
-const gradientHeading =
-  "bg-gradient-to-r from-[#56b4d3] from-[1.359%] to-[#348f50] to-[92.427%] bg-clip-text text-transparent";
+import { brandGradientSubtle as gradientHeading } from "@/lib/gradients";
+import { container, gap, sectionPadding } from "@/lib/layout";
 
 const expertiseCards = [
   {
@@ -78,15 +74,32 @@ function ExpertiseCard({ lines, description }: { lines: string[]; description: s
 
 export function Expertise() {
   return (
-    <section className="bg-black py-16 md:py-32">
+    <section className={`bg-black ${sectionPadding}`}>
       <div className={container}>
         <FadeIn>
           <h2
-            className="text-6xl font-bold text-white sm:text-7xl md:text-8xl"
+            // break-words guards very narrow screens (below ~305px): at text-6xl
+            // the word "generalist" alone is wider than the available column, and
+            // with no word-break rule the browser refuses to wrap mid-word and lets
+            // it overflow the container instead — which was leaking into page-wide
+            // horizontal scroll (the same "grey strip" symptom as the pl-40% bug,
+            // just triggered at a much narrower width). This only ever kicks in
+            // when a single word genuinely can't fit on its own line.
+            className="break-words text-6xl font-bold text-white sm:text-7xl md:text-8xl"
             style={helveticaNeue}
           >
             <span className="block leading-none">A generalist focused on</span>
-            <span className={`block whitespace-nowrap pl-[40%] leading-[1.2] ${gradientHeading}`}>
+            {/* The 40% left offset + nowrap is a large-desktop-only staggered layout.
+                At md the heading is text-8xl (96px), so "Product design." is ~722px
+                wide; combined with the 40%-of-container indent it only actually fits
+                once the container inner width reaches ~1203px (viewport ≈ 1267px).
+                Gating it to min-[1300px] (a safe margin past that) is what prevents
+                the indented single line from spilling past the container and creating
+                page-wide horizontal scroll (the grey strip on the right). Below that
+                width it sits flush left and wraps normally, exactly like mobile. */}
+            <span
+              className={`block leading-[1.2] min-[1300px]:whitespace-nowrap min-[1300px]:pl-[40%] ${gradientHeading}`}
+            >
               Product design.
             </span>
           </h2>

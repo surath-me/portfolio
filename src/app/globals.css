@@ -20,14 +20,32 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Lenis smooth-scroll baseline (see SmoothScroll.tsx) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 
   /*
-   * Matches the page container (mx-auto max-w-[1420px] px-6 sm:px-8): the
-   * same left/right gutter the rest of the page uses. Any full-bleed
+   * Matches the page container (mx-auto max-w-[1420px] px-4 sm:px-6 lg:px-8):
+   * the same left/right gutter the rest of the page uses. Any full-bleed
    * horizontally scrolling row should use this so its first/last card lines
    * up with the section headings above it, instead of a fixed padding.
    * Written as plain CSS (not a Tailwind arbitrary value) because combining
@@ -35,11 +53,18 @@ body {
    * failed to generate any rule at all.
    */
   .hz-scroll-inset {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   @media (min-width: 640px) {
+    .hz-scroll-inset {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
     .hz-scroll-inset {
       padding-left: 2rem;
       padding-right: 2rem;
@@ -55,13 +80,24 @@ body {
 
   /* Same as .hz-scroll-inset, but with an extra 300px lead-in on the left for a
      staggered first row (e.g. Heuristic Evaluation), so its first card starts
-     further right than the row below at rest. */
+     further right than the row below at rest. It's a desktop-only flourish —
+     a fixed px value that would overwhelm the tighter mobile/tablet padding
+     below lg — so it only kicks in from lg: (1024px) up, well past the
+     ~380px minimum width it needs to fit without leaking into page-wide
+     horizontal scroll. */
   .hz-scroll-inset-lead {
-    padding-left: calc(1.5rem + 300px);
-    padding-right: 1.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
   @media (min-width: 640px) {
+    .hz-scroll-inset-lead {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
     .hz-scroll-inset-lead {
       padding-left: calc(2rem + 300px);
       padding-right: 2rem;

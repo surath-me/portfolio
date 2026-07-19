@@ -1,18 +1,15 @@
 import { FadeIn } from "@/components/ui/FadeIn";
 import { helveticaNeue } from "@/lib/fonts";
-
-const container = "mx-auto w-full max-w-[1420px] px-6 sm:px-8";
-
-const gradientHeading =
-  "bg-gradient-to-r from-[#56b4d3] from-[1.359%] to-[#348f50] to-[92.427%] bg-clip-text text-transparent";
+import { brandGradientSubtle as gradientHeading } from "@/lib/gradients";
+import { container } from "@/lib/layout";
 
 export function Story() {
   return (
-    <section className="bg-black pt-16 pb-28 md:pt-32 md:pb-[256px]">
+    <section className="bg-black pt-12 pb-28 sm:pt-20 md:pb-[256px] lg:pt-32">
       <div className={`${container} flex flex-col gap-10 sm:gap-14`}>
         <FadeIn>
           <h2
-            className="text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
+            className="break-words text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
             style={helveticaNeue}
           >
             My <span className={gradientHeading}>Story.</span>

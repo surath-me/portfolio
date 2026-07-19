@@ -5,19 +5,23 @@ import { FadeIn } from "@/components/ui/FadeIn";
 import { HorizontalScrollCards } from "@/components/ui/HorizontalScrollCards";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { helveticaNeue } from "@/lib/fonts";
-import { gap, gapBottom, gapTop, sectionGap } from "@/lib/layout";
+import { brandGradient, caseStudyGradient as gradientHeading } from "@/lib/gradients";
+import {
+  caseStudyRevealDelay,
+  container,
+  gap,
+  gapBottom,
+  gapTop,
+  sectionGap,
+  sectionPadding,
+} from "@/lib/layout";
 
 export const metadata: Metadata = {
   title: "Rumble — Surath Chandra",
   description: "Case study: designing the Rumble gaming platform.",
 };
 
-const REVEAL_DELAY = 300;
-
-const gradientHeading =
-  "bg-gradient-to-r from-[#8bddfe] to-[#edc1b8] bg-clip-text text-transparent";
-
-const container = "mx-auto w-full max-w-[1420px] px-6 sm:px-8";
+const REVEAL_DELAY = caseStudyRevealDelay;
 
 const processSteps = [
   "Discovery Workshop & Research",
@@ -86,7 +90,7 @@ function OpportunityCard({
 
 export default function RumblePage() {
   return (
-    <main className="bg-black py-32">
+    <main className={`bg-black ${sectionPadding}`}>
       <div className={container}>
         <FadeIn>
           <Image
@@ -158,7 +162,7 @@ export default function RumblePage() {
       <div className={`${container} ${sectionGap} ${gapBottom} flex flex-col gap-8`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             Problem Definition
@@ -189,7 +193,7 @@ export default function RumblePage() {
       <div className={`${container} ${sectionGap} flex flex-col gap-12 md:flex-row md:justify-between`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             The Process
@@ -212,7 +216,7 @@ export default function RumblePage() {
         header={
           <FadeIn className={container}>
             <h2
-              className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+              className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
               style={helveticaNeue}
             >
               Opportunities discovered
@@ -228,7 +232,7 @@ export default function RumblePage() {
       <div className={`${container} ${gapTop} flex justify-end`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             Secondary Wireframes
@@ -262,7 +266,7 @@ export default function RumblePage() {
       <div className={`${container} ${sectionGap} flex flex-col gap-16`}>
         <FadeIn>
           <h2
-            className={`text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
+            className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
             style={helveticaNeue}
           >
             The experience
@@ -357,7 +361,7 @@ export default function RumblePage() {
         <div className={`${container} ${gap}`}>
           <FadeIn>
             <h2
-              className="text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
+              className="break-words text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
               style={helveticaNeue}
             >
               Color Palette
@@ -432,13 +436,11 @@ export default function RumblePage() {
       <div className={`${container} ${sectionGap}`}>
         <FadeIn>
           <h2
-            className="text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
+            className="break-words text-6xl font-bold leading-none text-white sm:text-7xl md:text-8xl"
             style={helveticaNeue}
           >
             Other{" "}
-            <span className="bg-gradient-to-r from-[#56b4d3] from-[1.359%] via-[#defc97] via-[46.177%] to-[#348f50] to-[92.427%] bg-clip-text text-transparent">
-              Projects.
-            </span>
+            <span className={brandGradient}>Projects.</span>
           </h2>
         </FadeIn>
 

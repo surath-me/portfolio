@@ -1,7 +1,8 @@
 import { FadeIn } from "@/components/ui/FadeIn";
 import { helveticaNeue } from "@/lib/fonts";
+import { sectionPadding } from "@/lib/layout";
 
-const container = "mx-auto w-full max-w-[1600px] px-6 sm:px-10 lg:px-[160px]";
+const container = "mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-[160px]";
 
 function SocialCircle({
   href,
@@ -29,10 +30,10 @@ function SocialCircle({
 
 export function Contact() {
   return (
-    <section id="contact" className="bg-[#1f1f1f] py-16 md:py-32">
+    <section id="contact" className={`bg-[#1f1f1f] ${sectionPadding}`}>
       <div className={`${container} flex flex-col items-center gap-16 lg:flex-row lg:justify-between`}>
         <FadeIn className="flex flex-col items-center gap-8 text-center lg:items-start lg:text-left">
-          <h2 className="text-5xl font-bold text-white sm:text-6xl" style={helveticaNeue}>
+          <h2 className="w-full break-words text-5xl font-bold text-white sm:text-6xl" style={helveticaNeue}>
             Thank you
           </h2>
           <p className="max-w-md text-2xl text-[#86868b]" style={helveticaNeue}>

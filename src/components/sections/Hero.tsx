@@ -1,8 +1,18 @@
+import { FitText } from "@/components/ui/FitText";
 import { helveticaNeue } from "@/lib/fonts";
+import { brandGradient } from "@/lib/gradients";
 
 const heroFont = helveticaNeue;
 
-const heroContentWidth = "mx-auto w-full max-w-[55rem] px-6 sm:px-8";
+const heroContentWidth = "mx-auto w-full max-w-[55rem] px-8";
+
+// Desktop-size ceilings for each hero line, in px (these match the old xl:
+// sizes). FitText solves the actual size continuously between 0 and this cap
+// as the viewport narrows, instead of jumping between fixed breakpoints —
+// the text always fills the available width (inside the 32px padding) up
+// until the cap itself already fits, at which point it stops growing.
+const HI_THERE_MAX_PX = 235; // 14.6875rem
+const I_AM_SURATH_MAX_PX = 150; // 9.375rem
 
 function Intro() {
   return (
@@ -26,25 +36,21 @@ export function Hero() {
   return (
     <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-black">
       <div className={`${heroContentWidth} mb-32 flex flex-col text-left`} style={heroFont}>
-        <p
-          className="whitespace-nowrap text-6xl font-bold leading-none text-white sm:text-8xl lg:text-9xl xl:text-[14.6875rem]"
-          style={heroFont}
-        >
+        <FitText maxFontSizePx={HI_THERE_MAX_PX} className="font-bold leading-none text-white" style={heroFont}>
           <span className="motion-reduce:animate-none motion-reduce:opacity-100 inline-block animate-slide-up-fade opacity-0 [animation-delay:200ms]">
             Hi there
           </span>
-        </p>
-        <p
-          className="whitespace-nowrap text-4xl font-bold leading-none text-white sm:text-6xl lg:text-8xl xl:text-[9.375rem]"
-          style={heroFont}
-        >
+        </FitText>
+        <FitText maxFontSizePx={I_AM_SURATH_MAX_PX} className="font-bold leading-none text-white" style={heroFont}>
           <span className="motion-reduce:animate-none motion-reduce:opacity-100 inline-block animate-slide-up-fade opacity-0 [animation-delay:400ms]">
             I am
           </span>{" "}
-          <span className="motion-reduce:animate-none motion-reduce:opacity-100 inline-block animate-surath-in bg-gradient-to-r from-[#56b4d3] from-[1.359%] via-[#defc97] via-[46.177%] to-[#348f50] to-[92.427%] bg-[length:300%_300%] bg-clip-text text-transparent opacity-0">
+          <span
+            className={`motion-reduce:animate-none motion-reduce:opacity-100 inline-block animate-surath-in bg-[length:300%_300%] opacity-0 ${brandGradient}`}
+          >
             Surath.
           </span>
-        </p>
+        </FitText>
       </div>
 
       <Intro />

@@ -4,11 +4,16 @@ import { Children, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 
 import { containerInset } from "@/lib/layout";
+import { useIsDesktop } from "@/lib/useIsDesktop";
 
 type HorizontalCardNavProps = {
   children: React.ReactNode;
   className?: string;
-  /** When true, the nav buttons jump straight to the first/last card instead of stepping one at a time. */
+  /** When true, the nav buttons jump straight to the first/last card instead
+   * of stepping one at a time — desktop only (see `useIsDesktop`). Below the
+   * `lg:` breakpoint this is ignored and navigation always steps one card at
+   * a time, since jumping straight to the end skips over cards a mobile/
+   * tablet viewport can only show one (or two) of at once. */
   jumpToEnds?: boolean;
 };
 
@@ -66,6 +71,8 @@ export function HorizontalCardNav({ children, className, jumpToEnds }: Horizonta
   const [rowNode, setRowNode] = useState<HTMLDivElement | null>(null);
   const [index, setIndex] = useState(0);
   const count = Children.count(children);
+  const isDesktop = useIsDesktop();
+  const shouldJumpToEnds = jumpToEnds && isDesktop;
 
   function scrollToIndex(i: number) {
     const row = rowNode;
@@ -82,10 +89,10 @@ export function HorizontalCardNav({ children, className, jumpToEnds }: Horizonta
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      goTo(jumpToEnds ? count - 1 : index + 1);
+      goTo(shouldJumpToEnds ? count - 1 : index + 1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      goTo(jumpToEnds ? 0 : index - 1);
+      goTo(shouldJumpToEnds ? 0 : index - 1);
     }
   }
 
@@ -105,12 +112,12 @@ export function HorizontalCardNav({ children, className, jumpToEnds }: Horizonta
         <NavButton
           direction="left"
           disabled={index === 0}
-          onClick={() => goTo(jumpToEnds ? 0 : index - 1)}
+          onClick={() => goTo(shouldJumpToEnds ? 0 : index - 1)}
         />
         <NavButton
           direction="right"
           disabled={index === count - 1}
-          onClick={() => goTo(jumpToEnds ? count - 1 : index + 1)}
+          onClick={() => goTo(shouldJumpToEnds ? count - 1 : index + 1)}
         />
       </div>
     </div>
@@ -131,6 +138,11 @@ export function HorizontalCardRowsNav({ rows, leadRowClassName }: HorizontalCard
   const rowNodes = useRef<(HTMLDivElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const count = rows[0]?.length ?? 0;
+  // Desktop-only: jump straight to the first/last card. Below `lg:`, the
+  // viewport can only show one (or two) cards at a time, so jumping to the
+  // end would skip over everything in between — step one card at a time
+  // instead, same as the plain (non-jumpToEnds) HorizontalCardNav.
+  const isDesktop = useIsDesktop();
 
   function scrollToIndex(i: number) {
     rowNodes.current.forEach((row) => {
@@ -148,10 +160,10 @@ export function HorizontalCardRowsNav({ rows, leadRowClassName }: HorizontalCard
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      goTo(count - 1);
+      goTo(isDesktop ? count - 1 : index + 1);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      goTo(0);
+      goTo(isDesktop ? 0 : index - 1);
     }
   }
 
@@ -177,11 +189,15 @@ export function HorizontalCardRowsNav({ rows, leadRowClassName }: HorizontalCard
       </div>
 
       <div className={`mt-14 flex justify-end gap-3 ${containerInset}`}>
-        <NavButton direction="left" disabled={index === 0} onClick={() => goTo(0)} />
+        <NavButton
+          direction="left"
+          disabled={index === 0}
+          onClick={() => goTo(isDesktop ? 0 : index - 1)}
+        />
         <NavButton
           direction="right"
           disabled={index === count - 1}
-          onClick={() => goTo(count - 1)}
+          onClick={() => goTo(isDesktop ? count - 1 : index + 1)}
         />
       </div>
     </div>
