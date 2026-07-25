@@ -17,7 +17,7 @@ export function Story() {
         </FadeIn>
 
         <div
-          className="max-w-[994px] text-2xl leading-normal text-[#86868b]"
+          className="max-w-[994px] text-xl leading-normal text-[#86868b]"
           style={helveticaNeue}
         >
           <FadeIn delayMs={300}>

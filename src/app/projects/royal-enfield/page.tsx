@@ -29,7 +29,7 @@ const processSteps = [
 
 function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 text-2xl not-italic" style={helveticaNeue}>
+    <div className="flex flex-col gap-3 text-xl not-italic" style={helveticaNeue}>
       <p className="font-medium text-[#86868b]">{label}</p>
       <div className="text-white">{children}</div>
     </div>
@@ -82,7 +82,7 @@ export default function RoyalEnfieldPage() {
 
         <FadeIn
           delayMs={REVEAL_DELAY}
-          className="text-2xl leading-normal text-white md:max-w-[820px]"
+          className="text-xl leading-normal text-white md:max-w-[820px]"
           style={helveticaNeue}
         >
           <p>
@@ -117,7 +117,7 @@ export default function RoyalEnfieldPage() {
         </FadeIn>
         <FadeIn
           delayMs={REVEAL_DELAY}
-          className="text-2xl leading-normal text-white md:max-w-[820px]"
+          className="text-xl leading-normal text-white md:max-w-[820px]"
           style={helveticaNeue}
         >
           <p>
@@ -159,7 +159,7 @@ export default function RoyalEnfieldPage() {
               <p className="w-12 shrink-0 text-3xl font-bold sm:text-4xl">
                 {String(i + 1).padStart(2, "0")}.
               </p>
-              <p className="text-xl sm:text-2xl">{step}</p>
+              <p className="text-xl">{step}</p>
             </div>
           ))}
         </FadeIn>
@@ -225,7 +225,7 @@ export default function RoyalEnfieldPage() {
       <div className={`${container} ${gap}`}>
         <FadeIn
           delayMs={REVEAL_DELAY}
-          className="text-2xl leading-normal text-white md:max-w-[900px]"
+          className="text-xl leading-normal text-white md:max-w-[900px]"
           style={helveticaNeue}
         >
           <p>

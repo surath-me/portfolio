@@ -60,7 +60,7 @@ function ExpertiseCard({ lines, description }: { lines: string[]; description: s
         <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-hover:grid-rows-[1fr]">
           <div className="overflow-hidden">
             <p
-              className="max-w-[305px] pt-6 text-lg text-[#bdbdbd] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 md:pt-8 md:text-2xl"
+              className="max-w-[305px] pt-6 text-lg text-[#bdbdbd] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 md:pt-8 md:text-xl"
               style={helveticaNeue}
             >
               {description}

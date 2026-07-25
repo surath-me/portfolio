@@ -23,6 +23,30 @@ export function Projects() {
         <div className="flex flex-col gap-4 sm:gap-12 lg:gap-20">
           <FadeIn>
             <ProjectCard
+              href="/projects/scroll-sites"
+              coverSrc="/images/projects/scroll-sites-cover.png"
+              coverAlt="Scroll Sites project"
+              logo={
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <Image
+                    src="/images/projects/scroll-sites-logo.png"
+                    alt=""
+                    width={144}
+                    height={144}
+                    className="size-10 sm:size-14 md:size-16"
+                  />
+                  <p className="text-2xl text-white sm:text-3xl md:text-4xl" style={helveticaNeue}>
+                    <span className="font-normal">Scroll</span>{" "}
+                    <span className="font-semibold">Sites</span>
+                  </p>
+                </div>
+              }
+              priority
+            />
+          </FadeIn>
+
+          <FadeIn>
+            <ProjectCard
               href="/projects/royal-enfield"
               coverSrc="/images/projects/royal-enfield-cover.jpg"
               coverAlt="Royal Enfield project"
