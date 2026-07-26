@@ -217,9 +217,9 @@ const outcomes = [
     body: "Of flagged issues get self-resolved through the site issue report, no ticket needed",
   },
   {
-    value: 23,
+    value: 25,
     suffix: "%",
-    body: "Growth in MRR - Monthly recurring revenue",
+    body: "Faster completion of key tasks after the redesign",
   },
 ];
 
