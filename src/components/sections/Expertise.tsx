@@ -15,7 +15,7 @@ const expertiseCards = [
   },
   {
     lines: ["Design", "Systems"],
-    description: "Almost getting the hang of it",
+    description: "Built one from scratch at Bosch, scaled them across platforms since.",
   },
   {
     lines: ["Prototyping"],

@@ -45,7 +45,7 @@ export function Contact() {
           className="relative aspect-[722/534] w-full max-w-[300px] sm:max-w-[380px] lg:max-w-[540px]"
         >
           <SocialCircle
-            href="https://drive.google.com/file/d/1hzb9CLxL1qSmrsy3v1lqtdpD0Vou2Cdk/view?usp=sharing"
+            href="https://drive.google.com/file/d/13dfNdFoqm5HzL3fLcdkzQg748B7BvjPQ/view?usp=sharing"
             label="Resume"
             gradient="bg-gradient-to-r from-[#56b4d3] to-[#348f50]"
             className="left-0 top-[42.7%] w-[42.4%]"

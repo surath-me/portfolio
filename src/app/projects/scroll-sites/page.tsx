@@ -400,7 +400,7 @@ export default function ScrollSitesPage() {
       </div>
 
       {/* ── MY ROLE — right-aligned block (ml-auto), text left-aligned inside it ── */}
-      <div className={`${container} ${sectionGap}`}>
+      <div className={`${container} ${sectionGap} mb-32`}>
         <FadeIn className="ml-auto flex flex-col gap-8 text-left md:w-[643px]">
           <h2
             className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
@@ -421,6 +421,7 @@ export default function ScrollSitesPage() {
 
       {/* ── OPPORTUNITIES DISCOVERED — scroll-jacked horizontal card row ─────── */}
       <HorizontalScrollCards
+        topPaddingClassName="pt-32"
         header={
           <FadeIn className={container}>
             <h2

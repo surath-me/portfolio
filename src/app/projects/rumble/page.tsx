@@ -190,7 +190,7 @@ export default function RumblePage() {
         />
       </FadeIn>
 
-      <div className={`${container} ${sectionGap} flex flex-col gap-12 md:flex-row md:justify-between`}>
+      <div className={`${container} ${sectionGap} mb-32 flex flex-col gap-12 md:flex-row md:justify-between`}>
         <FadeIn>
           <h2
             className={`break-words text-6xl font-bold leading-none sm:text-7xl md:text-8xl ${gradientHeading}`}
@@ -213,6 +213,7 @@ export default function RumblePage() {
       </div>
 
       <HorizontalScrollCards
+        topPaddingClassName="pt-32"
         header={
           <FadeIn className={container}>
             <h2

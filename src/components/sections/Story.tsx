@@ -30,8 +30,8 @@ export function Story() {
               sensors — before discovering UI/UX in 2020, and the two have shaped how I work
               ever since: I design things that are not just polished, but{" "}
               <span className="font-bold text-white">realistic and buildable</span>, because I
-              can read and write HTML, CSS, and JS well enough to speak the same language as
-              the engineers I work with.
+              ship my own designs in React and TypeScript, from Figma all the way to
+              production.
             </p>
           </FadeIn>
           <FadeIn delayMs={450}>

@@ -12,10 +12,18 @@ type HorizontalScrollCardsProps = {
   /** Applied to the outer (scroll-distance) wrapper — use this for the entry gap
    * from whatever comes before the section, e.g. `sectionGap`. */
   className?: string;
+  /** Overrides the sticky inner box's top padding (defaults to `sectionGapTop`) —
+   * use this when a specific instance needs a different entry gap than the shared default. */
+  topPaddingClassName?: string;
   children: React.ReactNode;
 };
 
-export function HorizontalScrollCards({ header, className, children }: HorizontalScrollCardsProps) {
+export function HorizontalScrollCards({
+  header,
+  className,
+  topPaddingClassName = sectionGapTop,
+  children,
+}: HorizontalScrollCardsProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const [scrollDistance, setScrollDistance] = useState(0);
@@ -61,7 +69,7 @@ export function HorizontalScrollCards({ header, className, children }: Horizonta
           composed view (heading + cards) sticks together on screen first, and only
           then does the row start scrolling horizontally — instead of the heading
           scrolling away above the viewport before the cards even arrive. */}
-      <div className={`sticky top-0 flex h-screen flex-col items-start overflow-hidden ${sectionGapTop}`}>
+      <div className={`sticky top-0 flex h-screen flex-col items-start overflow-hidden ${topPaddingClassName}`}>
         {header}
         <motion.div ref={rowRef} style={{ x }} className={`${gap} flex gap-8 sm:gap-12 ${containerInset}`}>
           {children}
