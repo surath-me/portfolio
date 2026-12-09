@@ -23,6 +23,42 @@ export function Projects() {
         <div className="flex flex-col gap-4 sm:gap-12 lg:gap-20">
           <FadeIn>
             <ProjectCard
+              href="/projects/scroll-support-hub"
+              coverSrc="/images/projects/scroll-support-hub-cover.svg"
+              coverAlt="Scroll Support Hub project"
+              logo={
+                <p className="text-2xl text-[#0a1a44] sm:text-3xl md:text-4xl" style={helveticaNeue}>
+                  <span className="font-normal">Scroll</span>{" "}
+                  <span className="font-semibold">Support Hub</span>
+                </p>
+              }
+              overlay={
+                <div
+                  className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-[#0a1a44]/85 px-4 py-2 text-sm text-white backdrop-blur-sm sm:bottom-8 sm:right-8 sm:text-base"
+                  style={helveticaNeue}
+                >
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-4"
+                  >
+                    <rect x="4" y="10" width="16" height="11" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                  </svg>
+                  Password protected
+                </div>
+              }
+              priority
+            />
+          </FadeIn>
+
+          <FadeIn>
+            <ProjectCard
               href="/projects/scroll-sites"
               coverSrc="/images/projects/scroll-sites-cover.png"
               coverAlt="Scroll Sites project"
@@ -41,7 +77,6 @@ export function Projects() {
                   </p>
                 </div>
               }
-              priority
             />
           </FadeIn>
 
