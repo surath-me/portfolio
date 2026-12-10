@@ -24,7 +24,7 @@ export function Story() {
             <p className="mb-6">
               I&rsquo;m a{" "}
               <span className="font-bold text-white">
-                product designer with an engineer&rsquo;s instincts
+                product builder with a designer&rsquo;s eye and an engineer&rsquo;s instincts
               </span>
               . I started out studying Electrical Engineering — tinkering with Arduino and
               sensors — before discovering UI/UX in 2020, and the two have shaped how I work
@@ -39,7 +39,7 @@ export function Story() {
               My path here: freelance UI/UX work worldwide → two years at Onething Design in
               India, where I sharpened my craft on brand-led digital products → a Master&rsquo;s
               in Germany, alongside two years as a part-time UX Designer at Robert Bosch → and
-              now, <span className="font-bold text-white">Product Designer at K15t</span>,
+              now, <span className="font-bold text-white">Product Builder at K15t</span>,
               shaping the experience of Scroll Sites.
             </p>
           </FadeIn>

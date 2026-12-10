@@ -7,11 +7,11 @@ import { container, gap, sectionPadding } from "@/lib/layout";
 const expertiseCards = [
   {
     lines: ["Product", "Design"],
-    description: "Not just UI/UX, the whole of product design is my forte!",
+    description: "Not just UI/UX — framing the problem, shaping the solution, seeing it through.",
   },
   {
-    lines: ["Visual", "Design"],
-    description: "Yeah, I can make it pop pretty darn well.",
+    lines: ["Design", "Engineering"],
+    description: "I ship my own designs in React and TypeScript, from Figma to production.",
   },
   {
     lines: ["Design", "Systems"],
@@ -90,7 +90,7 @@ export function Expertise() {
           >
             <span className="block leading-none">A generalist focused on</span>
             {/* The 40% left offset + nowrap is a large-desktop-only staggered layout.
-                At md the heading is text-8xl (96px), so "Product design." is ~722px
+                At md the heading is text-8xl (96px), so "Product building." is ~722px
                 wide; combined with the 40%-of-container indent it only actually fits
                 once the container inner width reaches ~1203px (viewport ≈ 1267px).
                 Gating it to min-[1300px] (a safe margin past that) is what prevents
@@ -100,7 +100,7 @@ export function Expertise() {
             <span
               className={`block leading-[1.2] min-[1300px]:whitespace-nowrap min-[1300px]:pl-[40%] ${gradientHeading}`}
             >
-              Product design.
+              Product building.
             </span>
           </h2>
         </FadeIn>

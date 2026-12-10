@@ -12,7 +12,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 // password itself, can't be forged without it, and rotating the password
 // invalidates every existing cookie.
 
-export const UNLOCK_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
+export const UNLOCK_MAX_AGE_SECONDS = 60 * 60 * 24; // 24 hours
 
 export const SLUG_PATTERN = /^[a-z0-9-]+$/;
 

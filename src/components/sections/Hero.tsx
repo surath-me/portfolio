@@ -24,7 +24,7 @@ function Intro() {
         <span className="text-[#86868b]">Greetings</span> 👋🏽
       </p>
       <p>
-        I am a <span className="text-white">Product Designer</span> at{" "}
+        I am a <span className="text-white">Product Builder</span> at{" "}
         <span className="text-white">K15t,</span>
       </p>
       <p>currently living in Stuttgart, Germany</p>

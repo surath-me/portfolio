@@ -31,7 +31,7 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 const title = "Surath Chandra — Portfolio";
 const description =
-  "Surath Chandra's product design portfolio — case studies in UX/UI design, research, and prototyping.";
+  "Surath Chandra's product builder portfolio — case studies in product design, engineering, research, and prototyping.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

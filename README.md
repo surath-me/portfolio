@@ -29,7 +29,7 @@ src/
     sections/                # homepage sections, composed in app/page.tsx
       Hero.tsx
       Projects.tsx           # "My Projects." — grid of ProjectCard linking to case studies
-      Expertise.tsx          # "A generalist focused on Product design." — hoverable card row
+      Expertise.tsx          # "A generalist focused on Product building." — hoverable card row
       Story.tsx              # "My Story." bio
       Contact.tsx            # "Thank you" footer (Resume / Behance links)
     ui/                       # reusable pieces, shared across the homepage and case studies
